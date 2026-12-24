@@ -1,0 +1,1 @@
+run_id,utc_timestamp,operator,test_id,fixture,housing_id,model_sha,git_sha,calibration_id,scenario,lux,object_class,eligible,confidence,valid_depth_fraction,pose_x_mm,pose_y_mm,pose_z_mm,ref_x_mm,ref_y_mm,ref_z_mm,error_mm,trajectory_id,cycle_s,peak_force_N,peak_current_A,peak_temp_C,stop_latency_ms,stop_distance_mm,outcome,failure_category,recovery_s,video_path,witness,notes
