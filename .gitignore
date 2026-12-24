@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Robotics, ML & Private Docs
+*.pt
+*.onnx
+runs/
+datasets/
+build/
+install/
+log/
+*.pdf
+*confidential*
+
