@@ -1,0 +1,15 @@
+Status: PASS - five CAD/image exports generated and checked.
+R01 geometry; parametric BaseFeatures; only base_link grounded.
+Created joints: joint_x, joint_y, joint_z
+joint_x: base_link -> x_carriage; CAD +X; [0.000, 0.350] m; signed CAD probe PASS
+joint_y: x_carriage -> y_carriage; CAD +Y; [0.000, 0.250] m; signed CAD probe PASS
+joint_z: y_carriage -> z_toolhead; CAD +Z; [-0.120, 0.000] m; signed CAD probe PASS
+End margins X/Y/Z: 19.5/27.0/17.0 mm per end.
+Exports:
+CellGrasp_Gantry_Layout.step: 587008 bytes
+CellGrasp_Gantry_Layout.f3d: 496209 bytes
+01_assembly_iso.png: 177594 bytes
+02_internal_iso.png: 273050 bytes
+03_top_fixture.png: 88678 bytes
+Issues: None reported by API.
+CAD envelope only: clearance, URDF inertias and qualified physical safety remain unverified.
