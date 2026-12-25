@@ -1,0 +1,240 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cellgrasp_gantry">
+  <!-- R01 CAD envelopes in metres. Planning default is tray-restricted. Raw CAD mode is inspection only. -->
+  <xacro:arg name="planning_safe" default="true"/>
+  <xacro:arg name="mock_control" default="true"/>
+  <!-- TODO: replace with Fusion mass properties; provisional uniform-box inertia, kg m^2. Not measured. -->
+  <link name="base_link">
+    <inertial><origin xyz="0 0 0"/><mass value="10"/><inertia ixx="0.291" ixy="0" ixz="0" iyy="0.389333333" iyz="0" izz="0.584333333"/></inertial>
+    <visual name="2040_base_X_1"><origin xyz="0.32 0.01 0.02" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.04"/></geometry><material name="2040_base_X_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_base_X_1"><origin xyz="0.32 0.01 0.02" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.04"/></geometry></collision>
+    <visual name="2040_base_X_2"><origin xyz="0.32 0.53 0.02" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.04"/></geometry><material name="2040_base_X_2_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_base_X_2"><origin xyz="0.32 0.53 0.02" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.04"/></geometry></collision>
+    <visual name="2040_base_Y_1"><origin xyz="0.01 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry><material name="2040_base_Y_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_base_Y_1"><origin xyz="0.01 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry></collision>
+    <visual name="2040_base_Y_2"><origin xyz="0.32 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry><material name="2040_base_Y_2_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_base_Y_2"><origin xyz="0.32 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry></collision>
+    <visual name="2040_base_Y_3"><origin xyz="0.63 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry><material name="2040_base_Y_3_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_base_Y_3"><origin xyz="0.63 0.27 0.02" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry></collision>
+    <visual name="removable_deck_6mm"><origin xyz="0.32 0.27 0.043" rpy="0 0 0"/><geometry><box size="0.6 0.5 0.006"/></geometry><material name="removable_deck_6mm_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="removable_deck_6mm"><origin xyz="0.32 0.27 0.043" rpy="0 0 0"/><geometry><box size="0.6 0.5 0.006"/></geometry></collision>
+    <visual name="2040_X_support_0_0"><origin xyz="0.06 0.045 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry><material name="2040_X_support_0_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_support_0_0"><origin xyz="0.06 0.045 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry></collision>
+    <visual name="2040_X_support_0_1"><origin xyz="0.58 0.045 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry><material name="2040_X_support_0_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_support_0_1"><origin xyz="0.58 0.045 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry></collision>
+    <visual name="2040_X_guide_beam_0"><origin xyz="0.32 0.045 0.22" rpy="0 0 0"/><geometry><box size="0.56 0.02 0.04"/></geometry><material name="2040_X_guide_beam_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_guide_beam_0"><origin xyz="0.32 0.045 0.22" rpy="0 0 0"/><geometry><box size="0.56 0.02 0.04"/></geometry></collision>
+    <visual name="MGN12_X_rail_0"><origin xyz="0.32 0.045 0.244" rpy="0 0 0"/><geometry><box size="0.5 0.012 0.008"/></geometry><material name="MGN12_X_rail_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_X_rail_0"><origin xyz="0.32 0.045 0.244" rpy="0 0 0"/><geometry><box size="0.5 0.012 0.008"/></geometry></collision>
+    <visual name="GT2_X_run_0_0"><origin xyz="0.32 0.07 0.2126" rpy="0 0 0"/><geometry><box size="0.58 0.006 0.002"/></geometry><material name="GT2_X_run_0_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="GT2_X_run_0_1"><origin xyz="0.32 0.07 0.2254" rpy="0 0 0"/><geometry><box size="0.58 0.006 0.002"/></geometry><material name="GT2_X_run_0_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="X_endstop_reserve_0_0"><origin xyz="0.079 0.03 0.254" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.01"/></geometry><material name="X_endstop_reserve_0_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="X_endstop_reserve_0_1"><origin xyz="0.559 0.03 0.254" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.01"/></geometry><material name="X_endstop_reserve_0_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="2040_X_support_1_0"><origin xyz="0.06 0.495 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry><material name="2040_X_support_1_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_support_1_0"><origin xyz="0.06 0.495 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry></collision>
+    <visual name="2040_X_support_1_1"><origin xyz="0.58 0.495 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry><material name="2040_X_support_1_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_support_1_1"><origin xyz="0.58 0.495 0.12" rpy="0 0 0"/><geometry><box size="0.04 0.02 0.16"/></geometry></collision>
+    <visual name="2040_X_guide_beam_1"><origin xyz="0.32 0.495 0.22" rpy="0 0 0"/><geometry><box size="0.56 0.02 0.04"/></geometry><material name="2040_X_guide_beam_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_X_guide_beam_1"><origin xyz="0.32 0.495 0.22" rpy="0 0 0"/><geometry><box size="0.56 0.02 0.04"/></geometry></collision>
+    <visual name="MGN12_X_rail_1"><origin xyz="0.32 0.495 0.244" rpy="0 0 0"/><geometry><box size="0.5 0.012 0.008"/></geometry><material name="MGN12_X_rail_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_X_rail_1"><origin xyz="0.32 0.495 0.244" rpy="0 0 0"/><geometry><box size="0.5 0.012 0.008"/></geometry></collision>
+    <visual name="GT2_X_run_1_0"><origin xyz="0.32 0.47 0.2126" rpy="0 0 0"/><geometry><box size="0.58 0.006 0.002"/></geometry><material name="GT2_X_run_1_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="GT2_X_run_1_1"><origin xyz="0.32 0.47 0.2254" rpy="0 0 0"/><geometry><box size="0.58 0.006 0.002"/></geometry><material name="GT2_X_run_1_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="X_endstop_reserve_1_0"><origin xyz="0.079 0.48 0.254" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.01"/></geometry><material name="X_endstop_reserve_1_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="X_endstop_reserve_1_1"><origin xyz="0.559 0.48 0.254" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.01"/></geometry><material name="X_endstop_reserve_1_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="X_NEMA17_reserved"><origin xyz="0.03 0.027 0.219" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry><material name="X_NEMA17_reserved_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="X_NEMA17_reserved"><origin xyz="0.03 0.027 0.219" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry></collision>
+    <visual name="X_pulley_0_0"><origin xyz="0.03 0.07 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="X_pulley_0_0_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="X_pulley_0_0"><origin xyz="0.03 0.07 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+    <visual name="X_pulley_0_1"><origin xyz="0.61 0.07 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="X_pulley_0_1_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="X_pulley_0_1"><origin xyz="0.61 0.07 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+    <visual name="X_pulley_1_0"><origin xyz="0.03 0.47 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="X_pulley_1_0_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="X_pulley_1_0"><origin xyz="0.03 0.47 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+    <visual name="X_pulley_1_1"><origin xyz="0.61 0.47 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="X_pulley_1_1_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="X_pulley_1_1"><origin xyz="0.61 0.47 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+    <visual name="X_sync_shaft_envelope"><origin xyz="0.03 0.284 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.004" length="0.472"/></geometry><material name="X_sync_shaft_envelope_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="X_sync_shaft_envelope"><origin xyz="0.03 0.284 0.219" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.004" length="0.472"/></geometry></collision>
+  </link>
+  <link name="x_carriage">
+    <inertial><origin xyz="0 0 0"/><mass value="3"/><inertia ixx="0.0641" ixy="0" ixz="0" iyy="0.0116" iyz="0" izz="0.0725"/></inertial>
+    <visual name="MGN12H_X_block_0_0"><origin xyz="-0.0325 -0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry><material name="MGN12H_X_block_0_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_X_block_0_0"><origin xyz="-0.0325 -0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry></collision>
+    <visual name="MGN12H_X_block_0_1"><origin xyz="0.0325 -0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry><material name="MGN12H_X_block_0_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_X_block_0_1"><origin xyz="0.0325 -0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry></collision>
+    <visual name="X_bridge_end_plate_0"><origin xyz="0 -0.2175 0.016" rpy="0 0 0"/><geometry><box size="0.156 0.055 0.006"/></geometry><material name="X_bridge_end_plate_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="X_bridge_end_plate_0"><origin xyz="0 -0.2175 0.016" rpy="0 0 0"/><geometry><box size="0.156 0.055 0.006"/></geometry></collision>
+    <visual name="X_belt_clamp_bracket_0"><origin xyz="0 -0.2 -0.0008" rpy="0 0 0"/><geometry><box size="0.02 0.008 0.0276"/></geometry><material name="X_belt_clamp_bracket_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="X_belt_clamp_bracket_0"><origin xyz="0 -0.2 -0.0008" rpy="0 0 0"/><geometry><box size="0.02 0.008 0.0276"/></geometry></collision>
+    <visual name="MGN12H_X_block_1_0"><origin xyz="-0.0325 0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry><material name="MGN12H_X_block_1_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_X_block_1_0"><origin xyz="-0.0325 0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry></collision>
+    <visual name="MGN12H_X_block_1_1"><origin xyz="0.0325 0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry><material name="MGN12H_X_block_1_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_X_block_1_1"><origin xyz="0.0325 0.225 0.0105" rpy="0 0 0"/><geometry><box size="0.0454 0.027 0.005"/></geometry></collision>
+    <visual name="X_bridge_end_plate_1"><origin xyz="0 0.2175 0.016" rpy="0 0 0"/><geometry><box size="0.156 0.055 0.006"/></geometry><material name="X_bridge_end_plate_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="X_bridge_end_plate_1"><origin xyz="0 0.2175 0.016" rpy="0 0 0"/><geometry><box size="0.156 0.055 0.006"/></geometry></collision>
+    <visual name="X_belt_clamp_bracket_1"><origin xyz="0 0.2 -0.0008" rpy="0 0 0"/><geometry><box size="0.02 0.008 0.0276"/></geometry><material name="X_belt_clamp_bracket_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="X_belt_clamp_bracket_1"><origin xyz="0 0.2 -0.0008" rpy="0 0 0"/><geometry><box size="0.02 0.008 0.0276"/></geometry></collision>
+    <visual name="2040_Y_bridge_beam_0"><origin xyz="-0.06 0 0.039" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry><material name="2040_Y_bridge_beam_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_Y_bridge_beam_0"><origin xyz="-0.06 0 0.039" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry></collision>
+    <visual name="MGN12_Y_rail_0"><origin xyz="-0.06 0 0.063" rpy="0 0 0"/><geometry><box size="0.012 0.35 0.008"/></geometry><material name="MGN12_Y_rail_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_Y_rail_0"><origin xyz="-0.06 0 0.063" rpy="0 0 0"/><geometry><box size="0.012 0.35 0.008"/></geometry></collision>
+    <visual name="2040_Y_bridge_beam_1"><origin xyz="0.06 0 0.039" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry><material name="2040_Y_bridge_beam_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2040_Y_bridge_beam_1"><origin xyz="0.06 0 0.039" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.04"/></geometry></collision>
+    <visual name="MGN12_Y_rail_1"><origin xyz="0.06 0 0.063" rpy="0 0 0"/><geometry><box size="0.012 0.35 0.008"/></geometry><material name="MGN12_Y_rail_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_Y_rail_1"><origin xyz="0.06 0 0.063" rpy="0 0 0"/><geometry><box size="0.012 0.35 0.008"/></geometry></collision>
+    <visual name="GT2_Y_run_0"><origin xyz="-0.078 0 0.0336" rpy="0 0 0"/><geometry><box size="0.006 0.454 0.002"/></geometry><material name="GT2_Y_run_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="GT2_Y_run_1"><origin xyz="-0.078 0 0.0464" rpy="0 0 0"/><geometry><box size="0.006 0.454 0.002"/></geometry><material name="GT2_Y_run_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+
+    <visual name="Y_NEMA17_reserved"><origin xyz="-0.103 -0.227 0.04" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry><material name="Y_NEMA17_reserved_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_NEMA17_reserved"><origin xyz="-0.103 -0.227 0.04" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry></collision>
+    <visual name="Y_pulley_0"><origin xyz="-0.078 -0.227 0.04" rpy="0 1.5707963267948966 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="Y_pulley_0_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="Y_pulley_0"><origin xyz="-0.078 -0.227 0.04" rpy="0 1.5707963267948966 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+    <visual name="Y_pulley_1"><origin xyz="-0.078 0.227 0.04" rpy="0 1.5707963267948966 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry><material name="Y_pulley_1_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="Y_pulley_1"><origin xyz="-0.078 0.227 0.04" rpy="0 1.5707963267948966 0"/><geometry><cylinder radius="0.00637" length="0.008"/></geometry></collision>
+  </link>
+  <link name="y_carriage">
+    <inertial><origin xyz="0 0 0"/><mass value="2"/><inertia ixx="0.0174" ixy="0" ixz="0" iyy="0.01875" iyz="0" izz="0.00615"/></inertial>
+    <visual name="MGN12H_Y_block_0"><origin xyz="-0.06 0 -0.0025" rpy="0 0 0"/><geometry><box size="0.027 0.0454 0.005"/></geometry><material name="MGN12H_Y_block_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_Y_block_0"><origin xyz="-0.06 0 -0.0025" rpy="0 0 0"/><geometry><box size="0.027 0.0454 0.005"/></geometry></collision>
+    <visual name="Y_carriage_side_plate_0"><origin xyz="-0.06 0 0.003" rpy="0 0 0"/><geometry><box size="0.03 0.08 0.006"/></geometry><material name="Y_carriage_side_plate_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_carriage_side_plate_0"><origin xyz="-0.06 0 0.003" rpy="0 0 0"/><geometry><box size="0.03 0.08 0.006"/></geometry></collision>
+    <visual name="MGN12H_Y_block_1"><origin xyz="0.06 0 -0.0025" rpy="0 0 0"/><geometry><box size="0.027 0.0454 0.005"/></geometry><material name="MGN12H_Y_block_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_Y_block_1"><origin xyz="0.06 0 -0.0025" rpy="0 0 0"/><geometry><box size="0.027 0.0454 0.005"/></geometry></collision>
+    <visual name="Y_carriage_side_plate_1"><origin xyz="0.06 0 0.003" rpy="0 0 0"/><geometry><box size="0.03 0.08 0.006"/></geometry><material name="Y_carriage_side_plate_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_carriage_side_plate_1"><origin xyz="0.06 0 0.003" rpy="0 0 0"/><geometry><box size="0.03 0.08 0.006"/></geometry></collision>
+    <visual name="Y_carriage_crossstrap_0"><origin xyz="0 -0.037 0.003" rpy="0 0 0"/><geometry><box size="0.09 0.006 0.006"/></geometry><material name="Y_carriage_crossstrap_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_carriage_crossstrap_0"><origin xyz="0 -0.037 0.003" rpy="0 0 0"/><geometry><box size="0.09 0.006 0.006"/></geometry></collision>
+    <visual name="Y_carriage_crossstrap_1"><origin xyz="0 0.037 0.003" rpy="0 0 0"/><geometry><box size="0.09 0.006 0.006"/></geometry><material name="Y_carriage_crossstrap_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_carriage_crossstrap_1"><origin xyz="0 0.037 0.003" rpy="0 0 0"/><geometry><box size="0.09 0.006 0.006"/></geometry></collision>
+    <visual name="Y_belt_clamp_bracket"><origin xyz="-0.076 0 -0.0128" rpy="0 0 0"/><geometry><box size="0.012 0.02 0.0256"/></geometry><material name="Y_belt_clamp_bracket_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Y_belt_clamp_bracket"><origin xyz="-0.076 0 -0.0128" rpy="0 0 0"/><geometry><box size="0.012 0.02 0.0256"/></geometry></collision>
+    <visual name="Z_fixed_plate_6mm"><origin xyz="-0.022 0 -0.072" rpy="0 0 0"/><geometry><box size="0.006 0.084 0.22"/></geometry><material name="Z_fixed_plate_6mm_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_fixed_plate_6mm"><origin xyz="-0.022 0 -0.072" rpy="0 0 0"/><geometry><box size="0.006 0.084 0.22"/></geometry></collision>
+    <visual name="Z_mount_bracket"><origin xyz="-0.035 0 0.014" rpy="0 0 0"/><geometry><box size="0.02 0.08 0.016"/></geometry><material name="Z_mount_bracket_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_mount_bracket"><origin xyz="-0.035 0 0.014" rpy="0 0 0"/><geometry><box size="0.02 0.08 0.016"/></geometry></collision>
+    <visual name="MGN12_Z_rail_0"><origin xyz="-0.015 -0.025 -0.072" rpy="0 0 0"/><geometry><box size="0.008 0.012 0.2"/></geometry><material name="MGN12_Z_rail_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_Z_rail_0"><origin xyz="-0.015 -0.025 -0.072" rpy="0 0 0"/><geometry><box size="0.008 0.012 0.2"/></geometry></collision>
+    <visual name="MGN12_Z_rail_1"><origin xyz="-0.015 0.025 -0.072" rpy="0 0 0"/><geometry><box size="0.008 0.012 0.2"/></geometry><material name="MGN12_Z_rail_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12_Z_rail_1"><origin xyz="-0.015 0.025 -0.072" rpy="0 0 0"/><geometry><box size="0.008 0.012 0.2"/></geometry></collision>
+    <visual name="Z_bearing_bracket_0"><origin xyz="0.023 0 -0.177" rpy="0 0 0"/><geometry><box size="0.022 0.03 0.01"/></geometry><material name="Z_bearing_bracket_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_bearing_bracket_0"><origin xyz="0.023 0 -0.177" rpy="0 0 0"/><geometry><box size="0.022 0.03 0.01"/></geometry></collision>
+    <visual name="Z_bearing_bracket_1"><origin xyz="0.023 0 0.062" rpy="0 0 0"/><geometry><box size="0.022 0.03 0.01"/></geometry><material name="Z_bearing_bracket_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_bearing_bracket_1"><origin xyz="0.023 0 0.062" rpy="0 0 0"/><geometry><box size="0.022 0.03 0.01"/></geometry></collision>
+    <visual name="Z_NEMA17_reserved"><origin xyz="0.023 0 0.098" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry><material name="Z_NEMA17_reserved_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_NEMA17_reserved"><origin xyz="0.023 0 0.098" rpy="0 0 0"/><geometry><box size="0.042 0.042 0.042"/></geometry></collision>
+    <visual name="counterbalance_retention_reserve"><origin xyz="-0.036 0.036 -0.0195" rpy="0 0 0"/><geometry><box size="0.016 0.02 0.105"/></geometry><material name="counterbalance_retention_reserve_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="counterbalance_retention_reserve"><origin xyz="-0.036 0.036 -0.0195" rpy="0 0 0"/><geometry><box size="0.016 0.02 0.105"/></geometry></collision>
+    <visual name="TR8x2_single_start_screw_proxy"><origin xyz="0.023 0 -0.057" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.25"/></geometry><material name="TR8x2_single_start_screw_proxy_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="TR8x2_single_start_screw_proxy"><origin xyz="0.023 0 -0.057" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.25"/></geometry></collision>
+  </link>
+  <link name="z_toolhead">
+    <inertial><origin xyz="0 0 0"/><mass value="0.8"/><inertia ixx="0.00235333333" ixy="0" ixz="0" iyy="0.00235333333" iyz="0" izz="0.000853333333"/></inertial>
+    <visual name="MGN12H_Z_block_0"><origin xyz="-0.0085 -0.025 0" rpy="0 0 0"/><geometry><box size="0.005 0.027 0.0454"/></geometry><material name="MGN12H_Z_block_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_Z_block_0"><origin xyz="-0.0085 -0.025 0" rpy="0 0 0"/><geometry><box size="0.005 0.027 0.0454"/></geometry></collision>
+    <visual name="MGN12H_Z_block_1"><origin xyz="-0.0085 0.025 0" rpy="0 0 0"/><geometry><box size="0.005 0.027 0.0454"/></geometry><material name="MGN12H_Z_block_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="MGN12H_Z_block_1"><origin xyz="-0.0085 0.025 0" rpy="0 0 0"/><geometry><box size="0.005 0.027 0.0454"/></geometry></collision>
+    <visual name="Z_moving_plate_4mm"><origin xyz="-0.004 0 0" rpy="0 0 0"/><geometry><box size="0.004 0.08 0.056"/></geometry><material name="Z_moving_plate_4mm_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="Z_moving_plate_4mm"><origin xyz="-0.004 0 0" rpy="0 0 0"/><geometry><box size="0.004 0.08 0.056"/></geometry></collision>
+    <visual name="nut_to_moving_plate_bracket"><origin xyz="0.0105 0 0" rpy="0 0 0"/><geometry><box size="0.025 0.024 0.016"/></geometry><material name="nut_to_moving_plate_bracket_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="nut_to_moving_plate_bracket"><origin xyz="0.0105 0 0" rpy="0 0 0"/><geometry><box size="0.025 0.024 0.016"/></geometry></collision>
+    <visual name="lightweight_tool_spine"><origin xyz="0.002 0 -0.064" rpy="0 0 0"/><geometry><box size="0.008 0.028 0.072"/></geometry><material name="lightweight_tool_spine_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="lightweight_tool_spine"><origin xyz="0.002 0 -0.064" rpy="0 0 0"/><geometry><box size="0.008 0.028 0.072"/></geometry></collision>
+    <visual name="5kg_load_cell_envelope"><origin xyz="0 0 -0.099" rpy="0 0 0"/><geometry><box size="0.024 0.08 0.012"/></geometry><material name="5kg_load_cell_envelope_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="5kg_load_cell_envelope"><origin xyz="0 0 -0.099" rpy="0 0 0"/><geometry><box size="0.024 0.08 0.012"/></geometry></collision>
+    <visual name="jaw_actuator_proxy"><origin xyz="0 0 -0.1155" rpy="0 0 0"/><geometry><box size="0.038 0.064 0.021"/></geometry><material name="jaw_actuator_proxy_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="jaw_actuator_proxy"><origin xyz="0 0 -0.1155" rpy="0 0 0"/><geometry><box size="0.038 0.064 0.021"/></geometry></collision>
+    <visual name="compliant_jaw_pad_0"><origin xyz="0 -0.022 -0.133" rpy="0 0 0"/><geometry><box size="0.024 0.01 0.014"/></geometry><material name="compliant_jaw_pad_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="compliant_jaw_pad_0"><origin xyz="0 -0.022 -0.133" rpy="0 0 0"/><geometry><box size="0.024 0.01 0.014"/></geometry></collision>
+    <visual name="compliant_jaw_pad_1"><origin xyz="0 0.022 -0.133" rpy="0 0 0"/><geometry><box size="0.024 0.01 0.014"/></geometry><material name="compliant_jaw_pad_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="compliant_jaw_pad_1"><origin xyz="0 0.022 -0.133" rpy="0 0 0"/><geometry><box size="0.024 0.01 0.014"/></geometry></collision>
+    <visual name="HX711_envelope"><origin xyz="-0.007 0.038 -0.0895" rpy="0 0 0"/><geometry><box size="0.02 0.012 0.005"/></geometry><material name="HX711_envelope_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="HX711_envelope"><origin xyz="-0.007 0.038 -0.0895" rpy="0 0 0"/><geometry><box size="0.02 0.012 0.005"/></geometry></collision>
+    <visual name="TR8x2_matching_nut_proxy"><origin xyz="0.023 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.016"/></geometry><material name="TR8x2_matching_nut_proxy_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <collision name="TR8x2_matching_nut_proxy"><origin xyz="0.023 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.009" length="0.016"/></geometry></collision>
+  </link>
+  <link name="fixture_link">
+    <inertial><origin xyz="0 0 0"/><mass value="1"/><inertia ixx="0.00454166667" ixy="0" ixz="0" iyy="0.00920833333" iyz="0" izz="0.0134833333"/></inertial>
+    <visual name="tray_330x230x6"><origin xyz="0.32 0.27 0.049" rpy="0 0 0"/><geometry><box size="0.33 0.23 0.006"/></geometry><material name="tray_330x230x6_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="tray_330x230x6"><origin xyz="0.32 0.27 0.049" rpy="0 0 0"/><geometry><box size="0.33 0.23 0.006"/></geometry></collision>
+    <visual name="inert_housing_Ywall_0"><origin xyz="0.32 0.1715 0.067" rpy="0 0 0"/><geometry><box size="0.3 0.003 0.03"/></geometry><material name="inert_housing_Ywall_0_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="inert_housing_Ywall_0"><origin xyz="0.32 0.1715 0.067" rpy="0 0 0"/><geometry><box size="0.3 0.003 0.03"/></geometry></collision>
+    <visual name="inert_housing_Ywall_1"><origin xyz="0.32 0.3685 0.067" rpy="0 0 0"/><geometry><box size="0.3 0.003 0.03"/></geometry><material name="inert_housing_Ywall_1_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="inert_housing_Ywall_1"><origin xyz="0.32 0.3685 0.067" rpy="0 0 0"/><geometry><box size="0.3 0.003 0.03"/></geometry></collision>
+    <visual name="inert_housing_Xwall_0"><origin xyz="0.1715 0.27 0.067" rpy="0 0 0"/><geometry><box size="0.003 0.194 0.03"/></geometry><material name="inert_housing_Xwall_0_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="inert_housing_Xwall_0"><origin xyz="0.1715 0.27 0.067" rpy="0 0 0"/><geometry><box size="0.003 0.194 0.03"/></geometry></collision>
+    <visual name="inert_housing_Xwall_1"><origin xyz="0.4685 0.27 0.067" rpy="0 0 0"/><geometry><box size="0.003 0.194 0.03"/></geometry><material name="inert_housing_Xwall_1_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="inert_housing_Xwall_1"><origin xyz="0.4685 0.27 0.067" rpy="0 0 0"/><geometry><box size="0.003 0.194 0.03"/></geometry></collision>
+    <visual name="adjustable_tray_clamp_0"><origin xyz="0.164 0.27 0.061" rpy="0 0 0"/><geometry><box size="0.012 0.056 0.018"/></geometry><material name="adjustable_tray_clamp_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="adjustable_tray_clamp_0"><origin xyz="0.164 0.27 0.061" rpy="0 0 0"/><geometry><box size="0.012 0.056 0.018"/></geometry></collision>
+    <visual name="adjustable_tray_clamp_1"><origin xyz="0.476 0.27 0.061" rpy="0 0 0"/><geometry><box size="0.012 0.056 0.018"/></geometry><material name="adjustable_tray_clamp_1_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="adjustable_tray_clamp_1"><origin xyz="0.476 0.27 0.061" rpy="0 0 0"/><geometry><box size="0.012 0.056 0.018"/></geometry></collision>
+    <visual name="placement_tray_proxy"><origin xyz="0.426 0.336 0.056" rpy="0 0 0"/><geometry><box size="0.062 0.046 0.008"/></geometry><material name="placement_tray_proxy_color"><color rgba="0.25 0.32 0.38 1"/></material></visual>
+    <collision name="placement_tray_proxy"><origin xyz="0.426 0.336 0.056" rpy="0 0 0"/><geometry><box size="0.062 0.046 0.008"/></geometry></collision>
+    <visual name="inert_dummy_0"><origin xyz="0.23 0.24 0.069" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.034"/></geometry><material name="inert_dummy_0_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <visual name="inert_dummy_1"><origin xyz="0.295 0.24 0.069" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.034"/></geometry><material name="inert_dummy_1_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+    <visual name="inert_dummy_2"><origin xyz="0.36 0.24 0.069" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.034"/></geometry><material name="inert_dummy_2_color"><color rgba="0.75 0.65 0.28 1"/></material></visual>
+  </link>
+  <link name="guard_link">
+    <inertial><origin xyz="0 0 0"/><mass value="4"/><inertia ixx="0.2424" ixy="0" ixz="0" iyy="0.281733333" iyz="0" izz="0.233733333"/></inertial>
+    <visual name="2020_guard_post_0_0"><origin xyz="0.01 0.01 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry><material name="2020_guard_post_0_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_post_0_0"><origin xyz="0.01 0.01 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry></collision>
+    <visual name="2020_guard_post_0_520"><origin xyz="0.01 0.53 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry><material name="2020_guard_post_0_520_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_post_0_520"><origin xyz="0.01 0.53 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry></collision>
+    <visual name="2020_guard_post_620_0"><origin xyz="0.63 0.01 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry><material name="2020_guard_post_620_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_post_620_0"><origin xyz="0.63 0.01 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry></collision>
+    <visual name="2020_guard_post_620_520"><origin xyz="0.63 0.53 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry><material name="2020_guard_post_620_520_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_post_620_520"><origin xyz="0.63 0.53 0.34" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.6"/></geometry></collision>
+    <visual name="2020_guard_top_X_0"><origin xyz="0.32 0.01 0.65" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.02"/></geometry><material name="2020_guard_top_X_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_top_X_0"><origin xyz="0.32 0.01 0.65" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.02"/></geometry></collision>
+    <visual name="2020_guard_top_X_520"><origin xyz="0.32 0.53 0.65" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.02"/></geometry><material name="2020_guard_top_X_520_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_top_X_520"><origin xyz="0.32 0.53 0.65" rpy="0 0 0"/><geometry><box size="0.64 0.02 0.02"/></geometry></collision>
+    <visual name="2020_guard_top_Y_0"><origin xyz="0.01 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry><material name="2020_guard_top_Y_0_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_top_Y_0"><origin xyz="0.01 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry></collision>
+    <visual name="2020_guard_top_Y_620"><origin xyz="0.63 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry><material name="2020_guard_top_Y_620_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_guard_top_Y_620"><origin xyz="0.63 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry></collision>
+    <visual name="2020_camera_bridge"><origin xyz="0.32 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry><material name="2020_camera_bridge_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="2020_camera_bridge"><origin xyz="0.32 0.27 0.65" rpy="0 0 0"/><geometry><box size="0.02 0.5 0.02"/></geometry></collision>
+    <visual name="camera_drop_mount"><origin xyz="0.32 0.27 0.609" rpy="0 0 0"/><geometry><box size="0.03 0.024 0.062"/></geometry><material name="camera_drop_mount_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="camera_drop_mount"><origin xyz="0.32 0.27 0.609" rpy="0 0 0"/><geometry><box size="0.03 0.024 0.062"/></geometry></collision>
+    <visual name="RGBD_camera_proxy_lens_down"><origin xyz="0.32 0.27 0.564" rpy="0 0 0"/><geometry><box size="0.09 0.03 0.028"/></geometry><material name="RGBD_camera_proxy_lens_down_color"><color rgba="0.55 0.58 0.62 1"/></material></visual>
+    <collision name="RGBD_camera_proxy_lens_down"><origin xyz="0.32 0.27 0.564" rpy="0 0 0"/><geometry><box size="0.09 0.03 0.028"/></geometry></collision>
+    <visual name="PC_side_0"><origin xyz="0.002 0.27 0.34" rpy="0 0 0"/><geometry><box size="0.004 0.5 0.6"/></geometry><material name="PC_side_0_color"><color rgba="0.55 0.78 0.88 0.18"/></material></visual>
+    <collision name="PC_side_0"><origin xyz="0.002 0.27 0.34" rpy="0 0 0"/><geometry><box size="0.004 0.5 0.6"/></geometry></collision>
+    <visual name="PC_side_636"><origin xyz="0.638 0.27 0.34" rpy="0 0 0"/><geometry><box size="0.004 0.5 0.6"/></geometry><material name="PC_side_636_color"><color rgba="0.55 0.78 0.88 0.18"/></material></visual>
+    <collision name="PC_side_636"><origin xyz="0.638 0.27 0.34" rpy="0 0 0"/><geometry><box size="0.004 0.5 0.6"/></geometry></collision>
+    <visual name="PC_rear"><origin xyz="0.32 0.538 0.34" rpy="0 0 0"/><geometry><box size="0.6 0.004 0.6"/></geometry><material name="PC_rear_color"><color rgba="0.55 0.78 0.88 0.18"/></material></visual>
+    <collision name="PC_rear"><origin xyz="0.32 0.538 0.34" rpy="0 0 0"/><geometry><box size="0.6 0.004 0.6"/></geometry></collision>
+    <visual name="PC_front_interlocked_door_closed"><origin xyz="0.32 0.002 0.34" rpy="0 0 0"/><geometry><box size="0.6 0.004 0.6"/></geometry><material name="PC_front_interlocked_door_closed_color"><color rgba="0.55 0.78 0.88 0.18"/></material></visual>
+    <collision name="PC_front_interlocked_door_closed"><origin xyz="0.32 0.002 0.34" rpy="0 0 0"/><geometry><box size="0.6 0.004 0.6"/></geometry></collision>
+    <visual name="PC_roof"><origin xyz="0.32 0.27 0.658" rpy="0 0 0"/><geometry><box size="0.64 0.54 0.004"/></geometry><material name="PC_roof_color"><color rgba="0.55 0.78 0.88 0.18"/></material></visual>
+    <collision name="PC_roof"><origin xyz="0.32 0.27 0.658" rpy="0 0 0"/><geometry><box size="0.64 0.54 0.004"/></geometry></collision>
+  </link>
+  <joint name="joint_x" type="prismatic"><parent link="base_link"/><child link="x_carriage"/><origin xyz="0.145 0.27 0.24" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper=".350" effort="1" velocity="0.02"/></joint>
+  <joint name="joint_y" type="prismatic"><parent link="x_carriage"/><child link="y_carriage"/><origin xyz="0 -0.125 0.072" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper=".250" effort="1" velocity="0.02"/></joint>
+  <joint name="joint_z" type="prismatic"><parent link="y_carriage"/><child link="z_toolhead"/><origin xyz="0 0 -0.012" rpy="0 0 0"/><axis xyz="0 0 1"/><xacro:if value="$(arg planning_safe)"><limit lower="-0.103" upper="0" effort="1" velocity="0.02"/></xacro:if><xacro:unless value="$(arg planning_safe)"><limit lower="-0.120" upper="0" effort="1" velocity="0.02"/></xacro:unless></joint>
+  <joint name="fixture_fixed" type="fixed"><parent link="base_link"/><child link="fixture_link"/></joint>
+  <joint name="guard_fixed" type="fixed"><parent link="base_link"/><child link="guard_link"/></joint>
+  <link name="tcp_link"/>
+  <joint name="tcp_fixed" type="fixed"><parent link="z_toolhead"/><child link="tcp_link"/><origin xyz="0 0 -0.140"/></joint>
+  <link name="camera_link"/>
+  <joint name="camera_mount" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.320 0.270 0.550" rpy="${-pi/2} ${pi/2} 0"/></joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed"><parent link="camera_link"/><child link="camera_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/></joint>
+  <!-- Mock hardware only. No physical driver or bridge is supplied. -->
+  <xacro:if value="$(arg mock_control)">
+    <ros2_control name="R01MockSystem" type="system">
+      <hardware><plugin>mock_components/GenericSystem</plugin></hardware>
+      <joint name="joint_x"><command_interface name="position"><param name="min">0</param><param name="max">0.350</param></command_interface><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="joint_y"><command_interface name="position"><param name="min">0</param><param name="max">0.250</param></command_interface><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+      <joint name="joint_z"><command_interface name="position"><xacro:if value="$(arg planning_safe)"><param name="min">-0.103</param></xacro:if><xacro:unless value="$(arg planning_safe)"><param name="min">-0.120</param></xacro:unless><param name="max">0</param></command_interface><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+    </ros2_control>
+  </xacro:if>
+</robot>

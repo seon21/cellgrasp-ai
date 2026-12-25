@@ -1,0 +1,9 @@
+planner_configs:
+  RRTConnect:
+    type: geometric::RRTConnect
+    range: 0.0
+gantry:
+  planner_configs: [RRTConnect]
+  default_planner_config: RRTConnect
+  projection_evaluator: joints(joint_x,joint_y)
+  longest_valid_segment_fraction: 0.005

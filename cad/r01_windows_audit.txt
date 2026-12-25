@@ -1,0 +1,26 @@
+PASS | X rail end allowance           | 19.5 mm/end (CAD allowance; physical switch clearance pending)
+PASS | Y rail end allowance           | 27.0 mm/end (CAD allowance; physical switch clearance pending)
+PASS | Z rail end allowance           | 17.0 mm/end (CAD allowance; physical switch clearance pending)
+PASS | Z home block placement         | error 0.000 mm
+FAIL | Raw bottom TCP above tray      | 40.0 mm vs tray 52.0 mm
+PASS | Target-top reach with floor    | q=-0.074 m
+PASS | Proposed floor                 | q >= -0.103 m; TCP >= 57.0 mm
+Home TCP=160.0 mm; raw bottom=40.0 mm; target top=86.0 mm; penetration=12.0 mm
+Camera CAD lens center: (320.0, 270.0, 550) mm; assumed centered pinhole, optical +Z down, image X along CAD X, aspect=1.3333
+FOV coverage: top-face center plus 16 rim points per dummy; shell corners at target height, no lens distortion.
+HFOV | VFOV | dummy 0/1/2 | housing corners
+  60 | 46.8 | PASS / PASS / PASS | PASS
+  75 | 59.8 | PASS / PASS / PASS | PASS
+  90 | 73.7 | PASS / PASS / PASS | PASS
+Ray/AABB occlusion (sampled top-face rays; PASS=no intersecting box):
+pose | roof bridge D0/D1/D2 | moving Y beams D0/D1/D2 | other modeled boxes D0/D1/D2
+home     | PASS/PASS/PASS | PASS/PASS/PASS | PASS/PASS/PASS
+mid-X    | PASS/PASS/PASS | FAIL/PASS/PASS | PASS/PASS/PASS
+  D0 intersected: 2040_Y_bridge_beam_0, MGN12_Y_rail_0
+far-X    | PASS/PASS/PASS | PASS/PASS/PASS | PASS/PASS/PASS
+mid-XY   | PASS/PASS/PASS | FAIL/PASS/PASS | FAIL/FAIL/FAIL
+  D0 intersected: 2040_Y_bridge_beam_0, MGN12_Y_rail_0, MGN12H_Y_block_0, Y_carriage_side_plate_0, Z_mount_bracket
+  D1 intersected: Z_fixed_plate_6mm, MGN12_Z_rail_0, MGN12H_Z_block_0, 5kg_load_cell_envelope, jaw_actuator_proxy, compliant_jaw_pad_0
+  D2 intersected: nut_to_moving_plate_bracket, Z_bearing_bracket_1, Z_NEMA17_reserved
+NOTE: sampled rays and box envelopes only; cylinders, guard refraction, wiring, real lens depth range and continuous motion are NOT validated.
+Raw CAD Z failure is expected; use the restricted planning URDF and independent physical safety review.

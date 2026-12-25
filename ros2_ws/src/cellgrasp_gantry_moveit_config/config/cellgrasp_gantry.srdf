@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<robot name="cellgrasp_gantry">
+  <group name="gantry">
+    <chain base_link="base_link" tip_link="tcp_link"/>
+  </group>
+  <group_state name="home" group="gantry">
+    <joint name="joint_x" value="0"/><joint name="joint_y" value="0"/><joint name="joint_z" value="0"/>
+  </group_state>
+  <!-- Provisional, only adjoining guide interfaces and fixed attachments.
+       TODO review sampled self collision matrix; NOT a collision certification. -->
+  <disable_collisions link1="base_link" link2="x_carriage" reason="Adjacent"/>
+  <disable_collisions link1="x_carriage" link2="y_carriage" reason="Adjacent"/>
+  <disable_collisions link1="y_carriage" link2="z_toolhead" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="fixture_link" reason="Fixed"/>
+  <disable_collisions link1="base_link" link2="guard_link" reason="Fixed"/>
+</robot>

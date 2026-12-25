@@ -1,0 +1,17 @@
+services:
+  gantry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /ws
+    network_mode: host
+    environment:
+      DISPLAY: "${DISPLAY:-:0}"
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      ROS_LOCALHOST_ONLY: "1"
+    volumes:
+      - ../ros2_ws:/ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    stdin_open: true
+    tty: true

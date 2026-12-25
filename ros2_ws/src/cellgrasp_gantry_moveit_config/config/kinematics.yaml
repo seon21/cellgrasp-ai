@@ -1,0 +1,1 @@
+{} # Joint-space goals only; do not assume a 6-DOF IK solver works for 3 prismatic axes.

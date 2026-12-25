@@ -1,0 +1,7 @@
+# SI units; provisional simulation rates only, not measured physical limits.
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+joint_limits:
+  joint_x: {has_position_limits: true, min_position: 0.0, max_position: 0.350, has_velocity_limits: true, max_velocity: 0.02, has_acceleration_limits: true, max_acceleration: 0.05}
+  joint_y: {has_position_limits: true, min_position: 0.0, max_position: 0.250, has_velocity_limits: true, max_velocity: 0.02, has_acceleration_limits: true, max_acceleration: 0.05}
+  joint_z: {has_position_limits: true, min_position: -0.103, max_position: 0.0, has_velocity_limits: true, max_velocity: 0.02, has_acceleration_limits: true, max_acceleration: 0.05}
